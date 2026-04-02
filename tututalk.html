@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TutuTalk AI —— 兔兔說</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FDF6EC;
+  --warm-beige: #F5E6D0;
+  --peach: #F4C896;
+  --coral: #E8836A;
+  --coral-light: #F5A68C;
+  --mint: #A8D5C2;
+  --mint-dark: #6DB89E;
+  --lavender: #C8B4E8;
+  --sky: #A8CBEA;
+  --golden: #F2B84B;
+  --brown-soft: #C4956A;
+  --text-dark: #3D2C1E;
+  --text-mid: #6B4F3A;
+  --text-light: #9B7B5E;
+  --white: #FFFFFF;
+  --shadow: 0 8px 32px rgba(61,44,30,0.12);
+  --shadow-sm: 0 4px 16px rgba(61,44,30,0.08);
+  --radius: 24px;
+  --radius-sm: 16px;
+  --radius-xs: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ====== NAV ====== */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  background: rgba(253,246,236,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--warm-beige);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 22px; font-weight: 900; color: var(--coral);
+  letter-spacing: -0.5px;
+}
+.logo-tutu {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--coral-light), var(--coral));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(232,131,106,0.4);
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.nav-tabs {
+  display: flex; gap: 4px;
+  list-style: none;
+}
+.nav-tabs li a {
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 14px; font-weight: 700;
+  color: var(--text-mid);
+  text-decoration: none;
+  transition: all 0.2s;
+  display: block;
+}
+.nav-tabs li a:hover, .nav-tabs li a.active {
+  background: var(--coral);
+  color: white;
+}
+.lang-btn {
+  background: var(--warm-beige);
+  border: 2px solid var(--peach);
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-size: 13px; font-weight: 800;
+  cursor: pointer; color: var(--text-mid);
+  transition: all 0.2s;
+}
+.lang-btn:hover { background: var(--coral); color: white; border-color: var(--coral); }
+
+/* ====== SECTIONS ====== */
+section { display: none; padding-top: 72px; min-height: 100vh; }
+section.active { display: block; }
+
+/* ====== HOME ====== */
+#home {
+  background: var(--cream);
+}
+.hero {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - 72px);
+  align-items: center;
+  padding: 60px 80px;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top:-100px; right:-100px;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(244,200,150,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-text h1 {
+  font-size: 15px; font-weight: 700; color: var(--coral);
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-text h2 {
+  font-size: 42px; font-weight: 900; line-height: 1.25;
+  color: var(--text-dark); margin-bottom: 20px;
+  letter-spacing: -1px;
+}
+.hero-text p {
+  font-size: 17px; line-height: 1.75; color: var(--text-mid);
+  margin-bottom: 36px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--coral), #D9604A);
+  color: white; padding: 14px 32px;
+  border-radius: 30px; font-size: 16px; font-weight: 800;
+  border: none; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(232,131,106,0.5);
+  transition: all 0.25s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(232,131,106,0.6); }
+.btn-secondary {
+  background: white; color: var(--coral);
+  padding: 14px 32px; border-radius: 30px;
+  font-size: 16px; font-weight: 800;
+  border: 2px solid var(--coral); cursor: pointer;
+  transition: all 0.25s;
+}
+.btn-secondary:hover { background: var(--coral); color: white; }
+
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.hero-card {
+  background: white;
+  border-radius: 32px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  max-width: 380px; width: 100%;
+  position: relative;
+  animation: fadeUp 0.8s ease-out;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(30px); }
+  to { opacity:1; transform: translateY(0); }
+}
+.tutu-big {
+  width: 120px; height: 120px;
+  background: linear-gradient(135deg, #FFF0E8, #FFD5BF);
+  border-radius: 50%;
+  margin: 0 auto 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 60px;
+  box-shadow: 0 8px 32px rgba(244,200,150,0.5);
+  animation: float 3s ease-in-out infinite;
+  position: relative;
+}
+.tutu-ears::before, .tutu-ears::after {
+  content: '';
+  position: absolute;
+  width: 22px; height: 40px;
+  background: linear-gradient(to bottom, #FFD5BF, #FFC0A8);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  top: -28px;
+}
+.tutu-ears::before { left: 28px; transform: rotate(-15deg); }
+.tutu-ears::after { right: 28px; transform: rotate(15deg); }
+
+.hero-card h3 { font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+.hero-card p { font-size: 14px; color: var(--text-light); line-height: 1.6; }
+.badge-row {
+  display: flex; gap: 8px; margin-top: 20px; justify-content: center; flex-wrap: wrap;
+}
+.badge {
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 12px; font-weight: 700;
+}
+.badge-coral { background: #FFF0EC; color: var(--coral); }
+.badge-mint { background: #E8F7F3; color: var(--mint-dark); }
+.badge-lavender { background: #F3EEF9; color: #8B6CB8; }
+
+.feature-chips {
+  display: flex; gap: 16px; margin-top: 60px; flex-wrap: wrap;
+  padding: 0 80px;
+}
+.chip {
+  background: white; border-radius: 20px; padding: 20px 28px;
+  box-shadow: var(--shadow-sm); flex: 1; min-width: 200px;
+  display: flex; align-items: flex-start; gap: 14px;
+  transition: transform 0.2s;
+}
+.chip:hover { transform: translateY(-4px); }
+.chip-icon { font-size: 32px; flex-shrink: 0; }
+.chip-text h4 { font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+.chip-text p { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+
+/* ====== SCIENCE ====== */
+#science {
+  background: linear-gradient(180deg, var(--cream) 0%, #F0EAE0 100%);
+  padding-bottom: 80px;
+}
+.science-header {
+  text-align: center; padding: 60px 40px 40px;
+}
+.science-header h2 { font-size: 36px; font-weight: 900; color: var(--text-dark); }
+.science-header p { font-size: 16px; color: var(--text-mid); margin-top: 12px; max-width: 600px; margin-inline: auto; }
+
+.science-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; padding: 0 60px;
+}
+.sci-card {
+  background: white; border-radius: var(--radius); padding: 32px;
+  box-shadow: var(--shadow-sm);
+  position: relative; overflow: hidden;
+  transition: transform 0.2s;
+}
+.sci-card:hover { transform: translateY(-6px); }
+.sci-card::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0;
+  height: 5px;
+}
+.sci-card:nth-child(1)::before { background: linear-gradient(90deg, var(--coral), var(--coral-light)); }
+.sci-card:nth-child(2)::before { background: linear-gradient(90deg, var(--mint-dark), var(--mint)); }
+.sci-card:nth-child(3)::before { background: linear-gradient(90deg, #8B6CB8, var(--lavender)); }
+.sci-number { font-size: 40px; font-weight: 900; opacity: 0.08; position: absolute; top: 16px; right: 20px; }
+.sci-label {
+  font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--text-light);
+  margin-bottom: 8px;
+}
+.sci-card h3 { font-size: 20px; font-weight: 900; color: var(--text-dark); margin-bottom: 12px; }
+.sci-card p { font-size: 14px; color: var(--text-mid); line-height: 1.7; }
+.sci-card cite { display: block; margin-top: 12px; font-size: 12px; color: var(--coral); font-style: normal; font-weight: 700; }
+
+.embodied-block {
+  margin: 40px 60px;
+  background: linear-gradient(135deg, #FFF7F0, #FFF0E5);
+  border-radius: var(--radius);
+  padding: 40px;
+  display: flex; gap: 40px; align-items: center;
+}
+.embodied-icon { font-size: 80px; }
+.embodied-text h3 { font-size: 24px; font-weight: 900; color: var(--text-dark); margin-bottom: 12px; }
+.embodied-text p { font-size: 15px; color: var(--text-mid); line-height: 1.75; }
+.embodied-steps {
+  display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap;
+}
+.step-pill {
+  background: white; border-radius: 20px; padding: 8px 18px;
+  font-size: 13px; font-weight: 700; color: var(--coral);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ====== LEARNING ====== */
+#learning {
+  background: var(--cream);
+  padding-bottom: 80px;
+}
+.learning-header {
+  text-align: center; padding: 50px 40px 30px;
+}
+.learning-header h2 { font-size: 32px; font-weight: 900; color: var(--text-dark); }
+
+.topics-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 16px; padding: 0 40px 30px;
+}
+.topic-card {
+  background: white; border-radius: var(--radius-sm); padding: 20px 16px;
+  box-shadow: var(--shadow-sm); text-align: center;
+  cursor: pointer; transition: all 0.25s;
+  border: 2px solid transparent;
+}
+.topic-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.topic-card.active { border-color: var(--coral); }
+.topic-icon { font-size: 36px; margin-bottom: 8px; }
+.topic-label { font-size: 13px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+.topic-sub { font-size: 11px; color: var(--text-light); }
+
+.subtopics-row {
+  display: flex; gap: 10px; padding: 0 40px 24px; flex-wrap: wrap;
+}
+.sub-btn {
+  padding: 8px 18px; border-radius: 20px;
+  font-size: 13px; font-weight: 700;
+  background: var(--warm-beige); color: var(--text-mid);
+  border: 2px solid transparent; cursor: pointer;
+  transition: all 0.2s;
+}
+.sub-btn:hover, .sub-btn.active {
+  background: var(--coral); color: white;
+}
+
+/* ====== LESSON DETAIL ====== */
+.lesson-detail {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: 24px; padding: 0 40px;
+}
+.video-panel {
+  background: #1A1A2E;
+  border-radius: var(--radius);
+  aspect-ratio: 4/3;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.video-bg {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: rgba(255,255,255,0.4);
+  background: linear-gradient(135deg, #1A1A2E, #2D2B55);
+  transition: background 0.5s;
+}
+.video-overlay {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.skeleton-points {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.skel-point {
+  position: absolute; width: 8px; height: 8px;
+  background: #00FFB3; border-radius: 50%;
+  box-shadow: 0 0 8px #00FFB3;
+  animation: pulse-point 2s infinite;
+}
+@keyframes pulse-point {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.6; }
+}
+.skel-line {
+  position: absolute; background: rgba(0,255,179,0.3);
+  transform-origin: left center;
+}
+.video-controls {
+  position: absolute; bottom: 16px; left: 16px; right: 16px;
+  display: flex; gap: 8px; justify-content: center;
+}
+.vc-btn {
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px; padding: 7px 16px;
+  font-size: 12px; font-weight: 700; color: white; cursor: pointer;
+  backdrop-filter: blur(8px); transition: all 0.2s;
+}
+.vc-btn:hover { background: rgba(255,255,255,0.25); }
+
+.scene-selector {
+  position: absolute; top: 12px; left: 12px; right: 12px;
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.scene-btn {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px; padding: 5px 10px;
+  font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.8);
+  cursor: pointer; backdrop-filter: blur(6px); transition: all 0.2s;
+}
+.scene-btn:hover, .scene-btn.active-scene { background: rgba(255,255,255,0.25); color: white; }
+
+.tutu-ai {
+  position: absolute;
+  bottom: 60px; right: 20px;
+  width: 72px; height: 72px;
+  background: linear-gradient(135deg, #FFF0E8, #FFD5BF);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; border: 3px solid rgba(255,255,255,0.5);
+  animation: float 3s ease-in-out infinite;
+}
+.tutu-speech {
+  position: absolute; bottom: 138px; right: 20px;
+  background: white; border-radius: 16px 16px 4px 16px;
+  padding: 8px 12px; font-size: 12px; font-weight: 700;
+  color: var(--text-dark); max-width: 140px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* RIGHT PANEL */
+.right-panel { display: flex; flex-direction: column; gap: 16px; }
+.panel-tabs {
+  display: flex; gap: 8px;
+}
+.ptab {
+  padding: 8px 16px; border-radius: 20px; border: none;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+  background: var(--warm-beige); color: var(--text-mid);
+  transition: all 0.2s;
+}
+.ptab.active { background: var(--coral); color: white; }
+
+.panel-content { flex: 1; }
+.field-card {
+  background: white; border-radius: var(--radius-sm); padding: 24px;
+  box-shadow: var(--shadow-sm); display: none;
+}
+.field-card.active { display: block; }
+.field-card h3 {
+  font-size: 16px; font-weight: 900; color: var(--text-dark);
+  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+.field-icon { font-size: 20px; }
+
+.flow-step {
+  display: flex; gap: 14px; margin-bottom: 14px;
+  padding: 14px; background: var(--cream); border-radius: var(--radius-xs);
+}
+.flow-step-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--coral); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 900; flex-shrink: 0;
+}
+.flow-step-body h4 { font-size: 13px; font-weight: 800; color: var(--coral); margin-bottom: 4px; }
+.flow-step-body p { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+.tool-tag {
+  display: inline-block; padding: 5px 12px; margin: 3px;
+  border-radius: 12px; font-size: 12px; font-weight: 700;
+  background: var(--warm-beige); color: var(--text-mid);
+}
+.tool-tag.primary { background: #FFF0EC; color: var(--coral); }
+
+/* ====== DASHBOARD ====== */
+#dashboard {
+  background: var(--cream);
+  padding-bottom: 80px;
+}
+.dashboard-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  padding: 40px 60px;
+}
+.dash-card {
+  background: white; border-radius: var(--radius); padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.dash-card h3 { font-size: 18px; font-weight: 900; color: var(--text-dark); margin-bottom: 20px; }
+
+.stat-row { display: flex; gap: 16px; margin-bottom: 24px; }
+.stat-box {
+  flex: 1; background: var(--cream); border-radius: var(--radius-xs);
+  padding: 16px; text-align: center;
+}
+.stat-num { font-size: 32px; font-weight: 900; color: var(--coral); }
+.stat-label { font-size: 12px; color: var(--text-light); font-weight: 600; margin-top: 4px; }
+
+.chart-area {
+  height: 160px; position: relative;
+  background: var(--cream); border-radius: var(--radius-xs);
+  overflow: hidden; padding: 16px;
+}
+.chart-line {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 100%; display: flex; align-items: flex-end; gap: 4px;
+  padding: 16px;
+}
+.bar-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.bar-fill {
+  width: 100%; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--coral-light), var(--coral));
+  transition: height 0.5s;
+  min-height: 4px;
+}
+.bar-label { font-size: 10px; color: var(--text-light); font-weight: 700; }
+
+/* GROWTH MAP */
+.growth-map-full {
+  grid-column: 1 / -1;
+}
+.gmap-topic { margin-bottom: 24px; }
+.gmap-topic-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 12px;
+}
+.gmap-topic-icon { font-size: 24px; }
+.gmap-topic-name { font-size: 15px; font-weight: 800; color: var(--text-dark); }
+.gmap-tasks {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.task-node {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; cursor: pointer;
+  position: relative; transition: transform 0.2s;
+}
+.task-node:hover { transform: scale(1.1); }
+.task-done {
+  background: linear-gradient(135deg, var(--mint), var(--mint-dark));
+  color: white; box-shadow: 0 4px 12px rgba(107,184,158,0.4);
+}
+.task-locked {
+  background: #E8E0D8; color: #B0A090;
+}
+.task-active {
+  background: linear-gradient(135deg, var(--coral-light), var(--coral));
+  color: white; box-shadow: 0 4px 12px rgba(232,131,106,0.5);
+  animation: pulse-active 2s infinite;
+}
+@keyframes pulse-active {
+  0%,100% { box-shadow: 0 4px 12px rgba(232,131,106,0.5); }
+  50% { box-shadow: 0 4px 24px rgba(232,131,106,0.8); }
+}
+.task-tooltip {
+  position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%);
+  background: var(--text-dark); color: white;
+  border-radius: 10px; padding: 8px 12px;
+  font-size: 11px; white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  z-index: 10;
+}
+.task-node:hover .task-tooltip { opacity: 1; }
+
+/* STREAK */
+.streak-display {
+  display: flex; align-items: center; gap: 16px;
+  background: linear-gradient(135deg, #FFF7E8, #FFF0D0);
+  border-radius: var(--radius-xs); padding: 20px;
+  margin-bottom: 20px;
+}
+.streak-flame { font-size: 48px; animation: float 2s ease-in-out infinite; }
+.streak-text h4 { font-size: 24px; font-weight: 900; color: var(--golden); }
+.streak-text p { font-size: 13px; color: var(--text-mid); }
+
+.achievement-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.achievement {
+  flex: 1; min-width: 80px; background: var(--cream);
+  border-radius: var(--radius-xs); padding: 12px;
+  text-align: center;
+}
+.ach-icon { font-size: 28px; margin-bottom: 6px; }
+.ach-name { font-size: 11px; font-weight: 700; color: var(--text-mid); }
+.ach-locked { filter: grayscale(1); opacity: 0.4; }
+
+/* ====== GLOBAL ====== */
+#global {
+  background: var(--cream);
+  padding-bottom: 80px;
+}
+.global-header {
+  text-align: center; padding: 50px 40px 30px;
+}
+.global-header h2 { font-size: 32px; font-weight: 900; color: var(--text-dark); }
+.generator-box {
+  max-width: 700px; margin: 0 auto;
+  background: white; border-radius: var(--radius); padding: 40px;
+  box-shadow: var(--shadow);
+}
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 800; color: var(--text-mid);
+  margin-bottom: 8px; letter-spacing: 0.5px;
+}
+.form-group input, .form-group textarea {
+  width: 100%;
+  background: var(--cream); border: 2px solid var(--warm-beige);
+  border-radius: var(--radius-xs); padding: 12px 16px;
+  font-size: 14px; font-family: inherit; color: var(--text-dark);
+  outline: none; resize: vertical;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus {
+  border-color: var(--coral);
+}
+.gen-btn {
+  width: 100%;
+  background: linear-gradient(135deg, var(--coral), #D9604A);
+  color: white; padding: 16px; border-radius: 14px;
+  font-size: 16px; font-weight: 800; border: none; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(232,131,106,0.4);
+  transition: all 0.25s; margin-top: 8px;
+}
+.gen-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,131,106,0.5); }
+.gen-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.json-output {
+  margin-top: 24px;
+  background: #1A1A2E; border-radius: var(--radius-xs);
+  padding: 20px; display: none;
+}
+.json-output pre {
+  color: #A8FFD8; font-size: 12px; line-height: 1.7;
+  font-family: 'Courier New', monospace; overflow-x: auto;
+  white-space: pre-wrap;
+}
+.json-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 12px;
+}
+.json-header span { font-size: 12px; font-weight: 700; color: rgba(255,255,255,0.5); }
+.copy-btn {
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 8px; padding: 5px 12px; font-size: 11px; font-weight: 700;
+  color: white; cursor: pointer; transition: background 0.2s;
+}
+.copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+.loading-dots {
+  display: flex; gap: 6px; justify-content: center; padding: 20px;
+  display: none;
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--coral);
+  animation: bounce 1.2s infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%,80%,100% { transform: scale(1); opacity: 0.5; }
+  40% { transform: scale(1.3); opacity: 1; }
+}
+
+/* Scene effects now handled by Canvas FX layer */
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 40px; }
+  .hero-visual { display: none; }
+  .science-grid { grid-template-columns: 1fr; }
+  .topics-grid { grid-template-columns: repeat(2,1fr); }
+  .lesson-detail { grid-template-columns: 1fr; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  nav { padding: 0 20px; }
+  .nav-tabs { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-tutu">🐰</div>
+    <span id="nav-title">TutuTalk AI</span>
+  </div>
+  <ul class="nav-tabs" id="nav-tabs">
+    <li><a href="#" class="active" onclick="showSection('home',this)">首頁</a></li>
+    <li><a href="#" onclick="showSection('science',this)">科學實證</a></li>
+    <li><a href="#" onclick="showSection('learning',this)">互動課堂</a></li>
+    <li><a href="#" onclick="showSection('dashboard',this)">家長中心</a></li>
+    <li><a href="#" onclick="showSection('global',this)">全球教案</a></li>
+  </ul>
+  <button class="lang-btn" id="lang-btn" onclick="toggleLang()">中 / EN</button>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hero-text">
+      <h1 id="h1-tag">雙語沉浸式學習平台 · 2歲語言關鍵期</h1>
+      <h2 id="hero-h2">語言的習得，<br>基於生活環境<br>與實際互動而生</h2>
+      <p id="hero-p">從肢體律動到生活對話：掌握 2 歲語言關鍵期，透過感官互動讓孩子自然發聲。TutuTalk 透過肢體感官互動，讓語言學習回歸本質。</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showSection('learning', document.querySelector('.nav-tabs li:nth-child(3) a'))" id="btn-start">🐰 開始學習</button>
+        <button class="btn-secondary" onclick="showSection('science', document.querySelector('.nav-tabs li:nth-child(2) a'))" id="btn-science">📚 科學實證</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="tutu-big">
+          <div class="tutu-ears"></div>
+          🐰
+        </div>
+        <h3>Hi！我是 Tutu 兔兔！</h3>
+        <p>我會陪你一起唱歌、跳舞、學說話！<br>讓我們一起玩吧～</p>
+        <div class="badge-row">
+          <span class="badge badge-coral">TPR 肢體感知</span>
+          <span class="badge badge-mint">AI 即時追蹤</span>
+          <span class="badge badge-lavender">雙語沉浸</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="feature-chips">
+    <div class="chip">
+      <span class="chip-icon">🧠</span>
+      <div class="chip-text">
+        <h4>具身認知學習</h4>
+        <p>用大動作連結語音，大腦記憶效率提升 3 倍</p>
+      </div>
+    </div>
+    <div class="chip">
+      <span class="chip-icon">🤖</span>
+      <div class="chip-text">
+        <h4>AI 骨架追蹤</h4>
+        <p>即時偵測 17 個身體特徵點，精準辨識動作</p>
+      </div>
+    </div>
+    <div class="chip">
+      <span class="chip-icon">🌍</span>
+      <div class="chip-text">
+        <h4>全球文化情境</h4>
+        <p>11 種沉浸場景，世界就是孩子的教室</p>
+      </div>
+    </div>
+    <div class="chip">
+      <span class="chip-icon">👨‍👩‍👧</span>
+      <div class="chip-text">
+        <h4>親子共學系統</h4>
+        <p>O2O 任務地圖，線上線下無縫銜接</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE -->
+<section id="science">
+  <div class="science-header">
+    <h2>🔬 為什麼是 2 歲？科學實證</h2>
+    <p>三大語言習得理論，揭示語言關鍵期的生理優勢</p>
+  </div>
+  <div class="science-grid">
+    <div class="sci-card">
+      <div class="sci-number">01</div>
+      <div class="sci-label">Bloom, 1973</div>
+      <h3>🗣️ 語言爆發期理論</h3>
+      <p>18–24 個月齡幼兒進入「詞彙爆炸期」，每天可習得 5–10 個新詞。大腦突觸連結密度達到一生中的最高峰，語音模式記憶效率極佳。這正是雙語輸入的最佳窗口期。</p>
+      <cite>Bloom, L. (1973). One Word at a Time. Mouton</cite>
+    </div>
+    <div class="sci-card">
+      <div class="sci-number">02</div>
+      <div class="sci-label">Lenneberg, 1967</div>
+      <h3>⏰ 語言關鍵期假說</h3>
+      <p>2 歲前大腦神經可塑性最強，語音辨別能力尚未固化。超過關鍵期後，二語習得需付出數倍努力。在此階段透過自然情境輸入，可建立母語般的語感基礎。</p>
+      <cite>Lenneberg, E. (1967). Biological Foundations of Language. Wiley</cite>
+    </div>
+    <div class="sci-card">
+      <div class="sci-number">03</div>
+      <div class="sci-label">Embodied Cognition</div>
+      <h3>🏃 具身認知研究</h3>
+      <p>語言不僅存在於大腦，更根植於身體感知系統。幼兒透過「大動作」（跳、揮、抓）產生的本體感覺，能強化與語音詞彙的神經連結，記憶保留率提高 40–60%。</p>
+      <cite>Wilson, M. (2002). Six Views of Embodied Cognition. Psychon. Bull.</cite>
+    </div>
+  </div>
+  <div class="embodied-block">
+    <div class="embodied-icon">🐰</div>
+    <div class="embodied-text">
+      <h3>TutuTalk 的核心設計哲學</h3>
+      <p>我們將三大理論整合進每一堂課：在語言爆發期（Bloom）提供雙語輸入，把握關鍵可塑窗口（Lenneberg），並透過 AI 骨架追蹤驅動大動作（具身認知），讓語音與身體感知同步編碼，形成深層記憶痕跡。</p>
+      <div class="embodied-steps">
+        <span class="step-pill">👂 聽見聲音</span>
+        <span class="step-pill">🏃 做出動作</span>
+        <span class="step-pill">🤖 AI 即時回饋</span>
+        <span class="step-pill">💬 自然發聲</span>
+        <span class="step-pill">🧠 深層記憶</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEARNING -->
+<section id="learning">
+  <div class="learning-header">
+    <h2>🎓 互動課堂</h2>
+  </div>
+  <div class="topics-grid">
+    <div class="topic-card active" onclick="selectTopic(0,this)">
+      <div class="topic-icon">👋</div>
+      <div class="topic-label">人際互動</div>
+      <div class="topic-sub">Interpersonal</div>
+    </div>
+    <div class="topic-card" onclick="selectTopic(1,this)">
+      <div class="topic-icon">🎨</div>
+      <div class="topic-label">基礎認知</div>
+      <div class="topic-sub">Basic Cognition</div>
+    </div>
+    <div class="topic-card" onclick="selectTopic(2,this)">
+      <div class="topic-icon">🪞</div>
+      <div class="topic-label">自我認識</div>
+      <div class="topic-sub">Self-Awareness</div>
+    </div>
+    <div class="topic-card" onclick="selectTopic(3,this)">
+      <div class="topic-icon">🧼</div>
+      <div class="topic-label">生活自理</div>
+      <div class="topic-sub">Self-Care</div>
+    </div>
+    <div class="topic-card" onclick="selectTopic(4,this)">
+      <div class="topic-icon">🌿</div>
+      <div class="topic-label">生活探索</div>
+      <div class="topic-sub">Life Exploration</div>
+    </div>
+  </div>
+
+  <div class="subtopics-row" id="subtopics-row"></div>
+
+  <div class="lesson-detail">
+    <!-- VIDEO PANEL -->
+    <div class="video-panel" id="video-panel">
+
+      <!-- Actual camera video -->
+      <video id="cam-video" autoplay playsinline muted
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--radius);display:none;transform:scaleX(-1);"></video>
+
+      <!-- Canvas overlaid on top for skeleton + scene FX -->
+      <canvas id="fx-canvas"
+        style="position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius);pointer-events:none;display:none;"></canvas>
+
+      <!-- Permission / idle screen -->
+      <div id="cam-idle" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#1A1A2E,#2D2B55);padding:16px;overflow-y:auto;">
+        <div style="font-size:48px;animation:float 3s ease-in-out infinite">🐰</div>
+        <div style="font-size:15px;font-weight:800;color:white;">AI 視訊互動區</div>
+
+        <!-- Protocol / context diagnosis shown immediately -->
+        <div id="cam-diag" style="width:100%;max-width:280px;background:rgba(0,0,0,0.4);border-radius:12px;padding:12px;font-size:11px;line-height:1.9;color:rgba(255,255,255,0.75);font-family:monospace;"></div>
+
+        <button onclick="startCamera()" id="cam-start-btn"
+          style="margin-top:4px;background:linear-gradient(135deg,#E8836A,#D9604A);color:white;border:none;border-radius:24px;padding:12px 28px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(232,131,106,0.5);">▶ 開啟相機</button>
+      </div>
+
+      <!-- Error screen -->
+      <div id="cam-error" style="position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,#1A1A2E,#2D2B55);padding:20px;">
+        <div style="font-size:36px;">⚠️</div>
+        <div style="font-size:13px;font-weight:700;color:#F5A68C;text-align:center;max-width:260px;line-height:1.7;" id="cam-error-msg"></div>
+        <button onclick="startCamera()" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:8px 20px;font-size:13px;font-weight:700;cursor:pointer;">🔄 重試</button>
+      </div>
+
+      <!-- SCENE SELECTOR -->
+      <div class="scene-selector">
+        <button class="scene-btn active-scene" onclick="setScene('default',this)">🏠 預設</button>
+        <button class="scene-btn" onclick="setScene('ocean',this)">🌊 海洋</button>
+        <button class="scene-btn" onclick="setScene('forest',this)">🌲 森林</button>
+        <button class="scene-btn" onclick="setScene('space',this)">🚀 太空</button>
+        <button class="scene-btn" onclick="setScene('city',this)">🏙️ 都市</button>
+        <button class="scene-btn" onclick="setScene('cny',this)">🧧 農曆年</button>
+        <button class="scene-btn" onclick="setScene('christmas',this)">🎄 聖誕</button>
+        <button class="scene-btn" onclick="setScene('diwali',this)">🪔 排燈節</button>
+      </div>
+
+      <!-- TUTU speech bubble -->
+      <div class="tutu-speech" id="tutu-speech">「跟我一起揮手說 Hi！👋」</div>
+      <div class="tutu-ai">🐰</div>
+
+      <!-- CONTROLS -->
+      <div class="video-controls">
+        <button class="vc-btn" id="cam-toggle-btn" onclick="toggleCamera()">▶ 開啟相機</button>
+        <button class="vc-btn" id="flip-btn" onclick="flipCamera()" style="display:none;">🔄 翻轉</button>
+        <button class="vc-btn" onclick="capturePhoto()">📷 拍照</button>
+        <button class="vc-btn" id="diff-btn" onclick="cycleDiff()">難度: 2歲</button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+      <div class="panel-tabs">
+        <button class="ptab active" onclick="showField('A',this)">📋 教學流程</button>
+        <button class="ptab" onclick="showField('B',this)">👨‍👩‍👧 親子遊戲</button>
+        <button class="ptab" onclick="showField('C',this)">🏠 環境建議</button>
+        <button class="ptab" onclick="showField('D',this)">📦 學習區</button>
+      </div>
+      <div class="panel-content" id="panel-content">
+        <!-- Field A -->
+        <div class="field-card active" id="field-A">
+          <h3><span class="field-icon">📋</span> 教學活動流程 — <span id="lesson-title-a">打招呼 Greetings</span></h3>
+          <div id="flow-steps"></div>
+        </div>
+        <!-- Field B -->
+        <div class="field-card" id="field-B">
+          <h3><span class="field-icon">👨‍👩‍👧</span> 親子互動遊戲</h3>
+          <div id="parent-play"></div>
+        </div>
+        <!-- Field C -->
+        <div class="field-card" id="field-C">
+          <h3><span class="field-icon">🏠</span> 環境設計建議</h3>
+          <div id="env-design"></div>
+        </div>
+        <!-- Field D -->
+        <div class="field-card" id="field-D">
+          <h3><span class="field-icon">📦</span> 學習區自主延伸</h3>
+          <div id="learning-center"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="science-header">
+    <h2>📊 家長中心</h2>
+    <p>追蹤孩子的成長旅程</p>
+  </div>
+  <div class="dashboard-grid">
+    <!-- STREAK -->
+    <div class="dash-card">
+      <h3>🔥 學習連續天數</h3>
+      <div class="streak-display">
+        <div class="streak-flame">🔥</div>
+        <div class="streak-text">
+          <h4>連續 <span id="streak-num">3</span> 天！</h4>
+          <p>解鎖虛擬配件：🎀 兔兔蝴蝶結！</p>
+        </div>
+      </div>
+      <div class="achievement-row">
+        <div class="achievement">
+          <div class="ach-icon">⭐</div>
+          <div class="ach-name">第1天</div>
+        </div>
+        <div class="achievement">
+          <div class="ach-icon">🌟</div>
+          <div class="ach-name">第3天</div>
+        </div>
+        <div class="achievement ach-locked">
+          <div class="ach-icon">💫</div>
+          <div class="ach-name">第7天</div>
+        </div>
+        <div class="achievement ach-locked">
+          <div class="ach-icon">🏆</div>
+          <div class="ach-name">第14天</div>
+        </div>
+        <div class="achievement ach-locked">
+          <div class="ach-icon">👑</div>
+          <div class="ach-name">第30天</div>
+        </div>
+      </div>
+    </div>
+    <!-- STATS CHART -->
+    <div class="dash-card">
+      <h3>📈 本週學習數據</h3>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-num">4.5</div>
+          <div class="stat-label">本週學習時數 (hrs)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">78%</div>
+          <div class="stat-label">動作辨識正確率</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">23</div>
+          <div class="stat-label">完成任務數</div>
+        </div>
+      </div>
+      <div class="chart-area">
+        <div class="chart-line" id="chart-line"></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px;justify-content:center">
+        <span style="font-size:11px;color:var(--text-light);font-weight:600">Mon</span>
+        <span style="font-size:11px;color:var(--text-light);font-weight:600;margin-left:14px">Tue</span>
+        <span style="font-size:11px;color:var(--text-light);font-weight:600;margin-left:14px">Wed</span>
+        <span style="font-size:11px;color:var(--text-light);font-weight:600;margin-left:14px">Thu</span>
+        <span style="font-size:11px;color:var(--text-light);font-weight:600;margin-left:14px">Fri</span>
+        <span style="font-size:11px;color:var(--text-light);font-weight:600;margin-left:14px">Sat</span>
+        <span style="font-size:11px;color:var(--text-light);font-weight:600;margin-left:14px">Sun</span>
+      </div>
+    </div>
+    <!-- GROWTH MAP -->
+    <div class="dash-card growth-map-full">
+      <h3>🗺️ 成長地圖 — O2O 任務解鎖</h3>
+      <div id="growth-map-container"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL -->
+<section id="global">
+  <div class="global-header">
+    <h2>🌍 全球教案產生器</h2>
+    <p>生成可跨國分享的 AI 教案 JSON</p>
+  </div>
+  <div class="generator-box">
+    <div class="form-group">
+      <label>📚 主題名稱 (Topic Name)</label>
+      <input type="text" id="topic-name" placeholder="例：農場動物 / Farm Animals">
+    </div>
+    <div class="form-group">
+      <label>🔤 目標單字 (Target Vocabulary)</label>
+      <input type="text" id="target-vocab" placeholder="例：牛、豬、雞 / cow, pig, chicken">
+    </div>
+    <div class="form-group">
+      <label>💬 句型對話 (Sentence Patterns)</label>
+      <textarea id="sentence-pattern" rows="3" placeholder="例：這是一隻___。牠會___叫。/ This is a ___. It says ___."></textarea>
+    </div>
+    <button class="gen-btn" id="gen-btn" onclick="generateLesson()">✨ 生成教案 Generate Lesson Plan</button>
+    <div class="loading-dots" id="loading-dots">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+    <div class="json-output" id="json-output">
+      <div class="json-header">
+        <span>📄 TutuTalk Lesson Plan JSON</span>
+        <button class="copy-btn" onclick="copyJSON()">複製 Copy</button>
+      </div>
+      <pre id="json-pre"></pre>
+    </div>
+  </div>
+</section>
+
+<script>
+// ========= LANG =========
+let currentLang = 'zh';
+const translations = {
+  zh: {
+    navTitle: 'TutuTalk AI — 兔兔說',
+    tabs: ['首頁','科學實證','互動課堂','家長中心','全球教案'],
+    heroTag: '雙語沉浸式學習平台 · 2歲語言關鍵期',
+    heroH2: '語言的習得，\n基於生活環境\n與實際互動而生',
+    heroP: '從肢體律動到生活對話：掌握 2 歲語言關鍵期，透過感官互動讓孩子自然發聲。',
+    btnStart: '🐰 開始學習',
+    btnSci: '📚 科學實證',
+  },
+  en: {
+    navTitle: 'TutuTalk AI',
+    tabs: ['Home','Science','Learning','Dashboard','Global'],
+    heroTag: 'Bilingual Immersive Learning · Critical Period Age 2',
+    heroH2: 'Language grows\nfrom real life\nand interaction',
+    heroP: 'From body movement to daily conversation: master the critical language window at age 2 through sensory interaction.',
+    btnStart: '🐰 Start Learning',
+    btnSci: '📚 The Science',
+  }
+};
+function toggleLang() {
+  currentLang = currentLang === 'zh' ? 'en' : 'zh';
+  const t = translations[currentLang];
+  document.getElementById('nav-title').textContent = t.navTitle;
+  document.getElementById('h1-tag').textContent = t.heroTag;
+  document.getElementById('hero-h2').innerHTML = t.heroH2.replace(/\n/g,'<br>');
+  document.getElementById('hero-p').textContent = t.heroP;
+  document.getElementById('btn-start').textContent = t.btnStart;
+  document.getElementById('btn-science').textContent = t.btnSci;
+  const tabs = document.querySelectorAll('#nav-tabs li a');
+  tabs.forEach((tab,i) => { tab.textContent = t.tabs[i]; });
+}
+
+// ========= NAVIGATION =========
+function showSection(id, el) {
+  document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tabs li a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (id === 'learning') initLearning();
+  if (id === 'dashboard') initDashboard();
+}
+
+// ========= LESSON DATA =========
+const topics = [
+  { name: '人際互動', icon: '👋', subs: ['打招呼','認識家人'] },
+  { name: '基礎認知', icon: '🎨', subs: ['顏色辨識','形狀探索'] },
+  { name: '自我認識', icon: '🪞', subs: ['認識五官','認識身體'] },
+  { name: '生活自理', icon: '🧼', subs: ['自理能力(洗手)','生活用品'] },
+  { name: '生活探索', icon: '🌿', subs: ['動物世界','遊戲時光'] },
+];
+
+const lessonData = {
+  '打招呼': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '躲貓貓登場', text: 'Tutu 兔兔玩躲貓貓，發出「鈴鈴」聲吸引幼兒尋找。' },
+      { label: '🤖 AI 互動', title: '揮手打招呼 (TPR)', text: '骨架追蹤偵測揮手動作，成功後 Tutu 跳出說「你好/Hi」，給予閃亮愛心回饋。' },
+      { label: '🗣️ 口說誘發', title: '你好！Hi!', text: 'AI 說「你好」，幼兒模仿說「你好」，偵測聲頻後 Tutu 跳出愛心。' },
+      { label: '✅ 綜合活動', title: '鏡子早安', text: '練習跟鏡子裡的自己揮手說「早安」，強化自我認同。' },
+    ],
+    parentPlay: '【傳聲筒大喊】隔著門敲門說早安，開門後給予大擁抱。全程以誇張語調示範，讓孩子感受語言帶來的情感溫度。',
+    envDesign: '設置「招呼牆」張貼老師照片與家人大頭照，進門即可進行打招呼練習。搭配錄音按鈕，按下時播放「老師早 / Good morning!」',
+    tools: ['招呼牆貼紙', '錄音按鈕玩具（按下說「老師早」）', '鏡子（幼兒高度）', '打招呼圖卡'],
+    tutuSpeech: '「跟我一起揮手說 Hi！👋」',
+  },
+  '認識家人': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '溫暖呼喚', text: '播放家人預錄的溫暖呼喚語，觸發情感連結。' },
+      { label: '🤖 AI 互動', title: '擁抱動作 (TPR)', text: '畫面上出現家人圖標，引導幼兒雙手做「擁抱」動作，觸發全家團聚彩色特效。' },
+      { label: '🗣️ 口說誘發', title: '這是誰？', text: 'Tutu 問「這是誰？」，幼兒說出「爸爸/媽媽」，觸發全家大團圓特效。' },
+      { label: '✅ 綜合活動', title: '愛的相冊', text: '翻翻看「愛的相冊」，指認並命名每位家人。' },
+    ],
+    parentPlay: '【溫馨躲貓貓相框】掀開照片上的便利貼，尋找並稱呼家人。強調情感連結，讓孩子在遊戲中自然使用親屬稱謂。',
+    envDesign: '設置「溫馨角」放置全家福軟墊，擺放家庭大合照。可準備全家錄音片段，讓孩子隨時聆聽家人聲音。',
+    tools: ['全家福布偶', '磁鐵家族成員拼貼板', '家庭相框', '親屬稱謂圖卡'],
+    tutuSpeech: '「媽媽在哪裡？找到了！🤗」',
+  },
+  '顏色辨識': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '彩色泡泡', text: '螢幕噴出彩色泡泡，吸引幼兒視覺追蹤，建立色彩感知。' },
+      { label: '🤖 AI 互動', title: '空中抓色 (TPR)', text: '指令「抓紅色」，幼兒在空中做抓握動作，AI 將虛擬紅色物體放入購物籃，精確度門檻 0.6。' },
+      { label: '🗣️ 口說誘發', title: '紅色！Red!', text: 'Tutu 舉起紅球問「這是什麼顏色？」，幼兒喊出「紅色」，螢幕噴出紅紙花。' },
+      { label: '✅ 綜合活動', title: '尋找顏色夥伴', text: '在教室內尋找一個「紅色的好朋友」，鞏固顏色認知。' },
+    ],
+    parentPlay: '【顏色尋寶】全家一起在客廳找出 3 個紅色東西。輪流指令：「找藍色！」強化詞彙應用能力。',
+    envDesign: '使用「色彩分類櫃」落實收納導引，每格對應一個顏色標籤。走廊可設置彩虹色帶，引導行走路徑。',
+    tools: ['透光顏色片', '彩色分類箱', '色塊球池', '顏色配對卡'],
+    tutuSpeech: '「抓住紅色泡泡！🫧🔴」',
+  },
+  '形狀探索': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '沙灘猜謎', text: 'Tutu 在沙灘上畫圖，請幼兒猜猜是什麼形狀，激發好奇心。' },
+      { label: '🤖 AI 互動', title: '空中畫形 (TPR)', text: '幼兒伸出手掌在空中跟著虛線「畫圓」，AI 產生亮光特效繪製出圓形，聲效：圓——圓——的。' },
+      { label: '🗣️ 口說誘發', title: '圓圓的！Round!', text: '跟著畫圓時，AI 帶領幼兒一起發出「圓——圓——的」長音聲效。' },
+      { label: '✅ 綜合活動', title: '身體變形狀', text: '用身體擺出「圓圓的」姿勢，強化形狀與身體感知的連結。' },
+    ],
+    parentPlay: '【餅乾壓壓樂】用黏土壓出不同形狀，並沿著邊緣摸摸看，感受形狀輪廓。',
+    envDesign: '在走廊貼上「地面形狀膠帶」，引導幼兒沿著形狀行走。窗戶貼上透明幾何貼紙，讓光線投影形狀。',
+    tools: ['幾何形狀模具', '觸感形狀板（砂紙材質）', '形狀配對拼圖', '形狀印章'],
+    tutuSpeech: '「跟我一起畫圓形！⭕」',
+  },
+  '認識五官': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '搞怪臉濾鏡', text: '虛擬濾鏡讓 Tutu 的臉變成好笑的形狀，吸引幼兒注意力並引發笑聲。' },
+      { label: '🤖 AI 互動', title: '指指點點 (TPR)', text: 'Tutu 問「鼻子呢？」，幼兒觸摸鼻子，AI 在幼兒鼻子上加上可愛紅點，成功率 0.6。' },
+      { label: '🗣️ 口說誘發', title: '鼻子！Nose!', text: 'Tutu 點鼻子，幼兒點鼻子並喊「鼻子！」，AI 將鼻子變色為彩虹色。' },
+      { label: '✅ 綜合活動', title: '頭兒肩膀', text: '邊唱《頭兒肩膀膝腳趾》邊指向部位，全程雙語歌曲。' },
+    ],
+    parentPlay: '【指指點點遊戲】輕觸對方的鼻子或耳朵，發出「嗶嗶」聲。增加趣味性，鞏固五官詞彙。',
+    envDesign: '設置「儀容觀察鏡」並貼上五官圖卡，幼兒可對鏡自我觀察。鏡旁貼上簡易詞卡。',
+    tools: ['五官磁鐵臉譜', '觀察大鏡子', '五官部位貼紙', '表情情緒卡'],
+    tutuSpeech: '「鼻子在哪裡？點一下！👃」',
+  },
+  '認識身體': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '律動開場', text: 'Tutu 播放輕快節奏音樂，開始擺動身體，引導幼兒自由律動。' },
+      { label: '🤖 AI 互動', title: '肢體挑戰 (TPR)', text: 'AI 偵測「肩膀、手、腳」17 個定位點，引導幼兒完成「拍手、跺腳」挑戰，配置彩色特效。' },
+      { label: '🗣️ 口說誘發', title: '我會拍手！', text: '指令「拍拍手」，幼兒做動作並大聲說「我會拍手！I can clap!」' },
+      { label: '✅ 綜合活動', title: '機器人指令', text: '玩「機器人指令」遊戲（如：動動左腳），強化方向感與身體語言。' },
+    ],
+    parentPlay: '【身體地圖】在大張紙上畫下幼兒輪廓，一起在手腳位置貼貼紙並命名。',
+    envDesign: '張貼「動作剪影」引導大肌肉模仿，圖示清晰的動作指令圖卡貼於走廊。',
+    tools: ['肢體動作卡片', '長條絲巾（輔助伸展動作）', '大型人體輪廓圖', '節奏樂器'],
+    tutuSpeech: '「舉起你的手！Hands up！🙌」',
+  },
+  '自理能力(洗手)': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '細菌小怪獸', text: '畫面出現黑色細菌小怪獸在手上爬，激發幼兒洗手的動機。' },
+      { label: '🤖 AI 互動', title: '搓泡泡 (TPR)', text: '幼兒雙手搓揉，AI 產生大量虛擬泡泡將細菌洗掉，並發出流水聲。偵測搓揉頻率與幅度。' },
+      { label: '🗣️ 口說誘發', title: '搓一搓、洗一洗', text: '搓手時一起發出擬聲詞「搓一搓、洗一洗 Scrub scrub!」' },
+      { label: '✅ 綜合活動', title: '擦乾練習', text: '拿著毛巾練習「擦乾」的手法，完成洗手完整流程。' },
+    ],
+    parentPlay: '【給玩偶洗澡】準備臉盆，練習幫玩偶刷牙、蓋被子，延伸自我照護情境。',
+    envDesign: '洗手間張貼「視覺流程圖」（六步驟洗手法），使用防水貼紙，高度貼近幼兒視線。',
+    tools: ['洗手步驟視覺順序卡', '娃娃洗澡玩具組', '步驟圖磁鐵', '擬真水龍頭玩具'],
+    tutuSpeech: '「我們來打敗細菌怪獸！🦠✨」',
+  },
+  '生活用品': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '聲響吸引', text: 'Tutu 拿著湯匙敲碗，發出清脆聲響，吸引幼兒注意生活用品。' },
+      { label: '🤖 AI 互動', title: '展示辨識 (TPR)', text: '請幼兒拿起「杯子」展示給鏡頭，AI 辨識成功後倒入虛擬果汁動畫。' },
+      { label: '🗣️ 口說誘發', title: '杯子，喝水！', text: '辨識杯子時，幼兒說出「杯子，喝水」，觸發倒水咕嚕聲特效。' },
+      { label: '✅ 綜合活動', title: '餐具歸位', text: '練習將餐具放回正確的托盤位置，建立秩序感。' },
+    ],
+    parentPlay: '【小小搬運工】引導幼兒將湯匙、杯子分類放進正確籃子，強化分類概念。',
+    envDesign: '設置「個人標籤區」與專屬掛鉤，每樣生活用品有自己的圖文標籤位置。',
+    tools: ['真實生活用品區', '練習穿鞋組', '扣鈕扣練習板', '湯匙舀豆豆練習'],
+    tutuSpeech: '「把杯子給我看看！☕」',
+  },
+  '動物世界': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '神秘動物聲', text: '播放神祕的動物鳴叫聲，請幼兒猜猜是誰？建立聽覺辨識能力。' },
+      { label: '🤖 AI 互動', title: '動物模仿 (TPR)', text: '引導幼兒模仿小鳥飛（揮臂）或小貓抓（爪子動作），AI 提供對應動物回饋音與特效。' },
+      { label: '🗣️ 口說誘發', title: '喵喵！Meow!', text: '模仿動物叫聲（喵喵、汪汪），AI 辨識叫聲並切換動物場景。' },
+      { label: '✅ 綜合活動', title: '動物大遊行', text: '跟著動物音樂進行「動物大遊行」，全程模仿各種動物。' },
+    ],
+    parentPlay: '【聲音猜猜看】家長學狗叫，幼兒跑向對應的狗狗圖卡。增加肢體移動與詞彙配對。',
+    envDesign: '設置「感官觸摸牆」模擬毛髮質感（羽毛、毛皮、鱗片），配合動物圖卡。',
+    tools: ['仿真動物模型', '動物皮毛質感觸摸版', '動物音效按鈕', '動物分類拼圖'],
+    tutuSpeech: '「小鳥要飛起來了！🐦 揮翅膀！」',
+  },
+  '遊戲時光': {
+    flowSteps: [
+      { label: '🎯 引起動機', title: '森林運動會', text: 'Tutu 邀請幼兒參加「森林運動會」，播放歡樂背景音樂。' },
+      { label: '🤖 AI 互動', title: '超越障礙 (TPR)', text: '幼兒完成「跳躍、原地跑」動作，AI 驅動畫面中的 Tutu 越過障礙物，給予積分回饋。' },
+      { label: '🗣️ 口說誘發', title: 'Jump！跳！', text: '跳躍時大聲喊「Jump/跳！」，驅動 Tutu 跳過更高障礙。聲音越大，跳越高！' },
+      { label: '✅ 綜合活動', title: '障礙挑戰', text: '在安全墊上進行翻滾或爬行障礙挑戰，強化大肌肉發展。' },
+    ],
+    parentPlay: '【客廳障礙賽】利用枕頭和紙箱建構隧道，一起鑽洞跨越，創造家庭歡樂時光。',
+    envDesign: '提供「動作卡片」輔助表達意願及模仿，設置軟墊安全區域供大肌肉活動。',
+    tools: ['軟式平衡木', '過洞隧道', '彩色體操圈', '積分榮譽板'],
+    tutuSpeech: '「跳！Jump！越過障礙！🏃‍♀️」',
+  },
+};
+
+let currentTopic = 0;
+let currentSub = 0;
+let currentDiff = 2;
+let currentScene = 'default';
+
+function initLearning() {
+  renderSubtopics();
+  renderLesson();
+}
+
+function selectTopic(idx, el) {
+  currentTopic = idx;
+  currentSub = 0;
+  document.querySelectorAll('.topic-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderSubtopics();
+  renderLesson();
+}
+
+function renderSubtopics() {
+  const row = document.getElementById('subtopics-row');
+  const subs = topics[currentTopic].subs;
+  row.innerHTML = subs.map((s,i) =>
+    `<button class="sub-btn ${i===currentSub?'active':''}" onclick="selectSub(${i},this)">${s}</button>`
+  ).join('');
+}
+
+function selectSub(idx, el) {
+  currentSub = idx;
+  document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  renderLesson();
+}
+
+function renderLesson() {
+  const subName = topics[currentTopic].subs[currentSub];
+  const data = lessonData[subName];
+  if (!data) return;
+
+  document.getElementById('lesson-title-a').textContent = subName;
+  document.getElementById('tutu-speech').textContent = data.tutuSpeech;
+
+  // Flow steps
+  const flowEl = document.getElementById('flow-steps');
+  flowEl.innerHTML = data.flowSteps.map((s,i) => `
+    <div class="flow-step">
+      <div class="flow-step-num">${i+1}</div>
+      <div class="flow-step-body">
+        <h4>${s.label} ${s.title}</h4>
+        <p>${s.text}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // Parent play
+  document.getElementById('parent-play').innerHTML = `
+    <div style="background:var(--cream);border-radius:var(--radius-xs);padding:16px;font-size:14px;line-height:1.75;color:var(--text-mid);">
+      ${data.parentPlay}
+    </div>`;
+
+  // Env design
+  document.getElementById('env-design').innerHTML = `
+    <div style="background:var(--cream);border-radius:var(--radius-xs);padding:16px;font-size:14px;line-height:1.75;color:var(--text-mid);">
+      ${data.envDesign}
+    </div>`;
+
+  // Learning center tools
+  document.getElementById('learning-center').innerHTML =
+    `<div style="margin-bottom:12px;font-size:13px;color:var(--text-light);font-weight:700;">📦 推薦教材教具</div>` +
+    data.tools.map(t => `<span class="tool-tag primary">✦ ${t}</span>`).join('');
+}
+
+function showField(field, el) {
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.field-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('field-' + field).classList.add('active');
+}
+
+function cycleDiff() {
+  currentDiff = currentDiff === 2 ? 3 : 2;
+  const btn = document.getElementById('diff-btn');
+  btn.textContent = `難度: ${currentDiff}歲`;
+  btn.style.background = currentDiff === 3 ? 'rgba(168,213,194,0.3)' : 'rgba(255,255,255,0.15)';
+}
+
+// ===== CAMERA DIAGNOSTICS =====
+function runDiagnostics() {
+  const el = document.getElementById('cam-diag');
+  if (!el) return;
+  const proto = location.protocol;
+  const isHttps = proto === 'https:';
+  const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const isFile = proto === 'file:';
+  const hasMediaDevices = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua);
+  const isSafari = /Safari/.test(ua) && !/Chrome/.test(ua);
+
+  let lines = [];
+  lines.push(`協定: ${proto} ${isHttps||isLocalhost ? '✅' : '❌ 需要 https'}`);
+  lines.push(`網址: ${location.href.length > 40 ? location.href.slice(0,40)+'…' : location.href}`);
+  lines.push(`瀏覽器 API: ${hasMediaDevices ? '✅ 支援' : '❌ 不支援'}`);
+  lines.push(`裝置: ${isIOS ? '📱 iOS' : '💻 其他'} ${isSafari ? '(Safari)' : ''}`);
+
+  let canOpen = true;
+  let hint = '';
+
+  if (isFile) {
+    canOpen = false;
+    hint = '❌ file:// 無法使用相機\n請部署到 https 伺服器';
+  } else if (!isHttps && !isLocalhost) {
+    canOpen = false;
+    hint = '❌ 需要 https://\n目前是 ' + proto;
+  } else if (!hasMediaDevices) {
+    canOpen = false;
+    hint = '❌ 此瀏覽器不支援相機 API';
+  } else {
+    hint = '✅ 環境正常，可開啟相機';
+  }
+
+  lines.push('');
+  lines.push(hint);
+
+  if (!canOpen) {
+    lines.push('');
+    lines.push('📌 解決方法：');
+    if (isFile) {
+      lines.push('① 上傳至 GitHub Pages');
+      lines.push('② 或用 VS Code Live Server');
+      lines.push('③ 或用 python -m http.server');
+    }
+    // disable button if no hope
+    const btn = document.getElementById('cam-start-btn');
+    if (btn && !hasMediaDevices) btn.disabled = true;
+  }
+
+  el.innerHTML = lines.join('<br>');
+  return canOpen;
+}
+
+// ===== CAMERA SYSTEM =====
+let camStream = null;
+let camActive = false;
+let facingMode = 'user';
+let fxAnimId = null;
+let particles = [];
+const sceneConfigs = {
+  default:  { overlay: null,                   particles: null,  label: '預設' },
+  ocean:    { overlay: 'rgba(0,119,182,0.25)', particles: '🫧',  label: '海洋' },
+  forest:   { overlay: 'rgba(27,67,50,0.30)',  particles: '🍃',  label: '森林' },
+  space:    { overlay: 'rgba(3,4,94,0.40)',    particles: '⭐',  label: '太空' },
+  city:     { overlay: 'rgba(44,62,80,0.28)',  particles: '🏙️', label: '都市' },
+  cny:      { overlay: 'rgba(139,0,0,0.28)',   particles: '🎆',  label: '農曆年' },
+  christmas:{ overlay: 'rgba(22,91,51,0.28)',  particles: '❄️',  label: '聖誕' },
+  diwali:   { overlay: 'rgba(74,28,150,0.30)', particles: '🪔',  label: '排燈節' },
+};
+
+async function startCamera() {
+  const video  = document.getElementById('cam-video');
+  const canvas = document.getElementById('fx-canvas');
+  const idle   = document.getElementById('cam-idle');
+  const errEl  = document.getElementById('cam-error');
+  const toggleBtn = document.getElementById('cam-toggle-btn');
+  const flipBtn   = document.getElementById('flip-btn');
+
+  // Pre-check environment
+  const proto = location.protocol;
+  const isFile = proto === 'file:';
+  const isLocalhost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  const isHttps = proto === 'https:';
+
+  if (isFile || (!isHttps && !isLocalhost)) {
+    idle.style.display = 'flex';
+    errEl.style.display = 'none';
+    runDiagnostics();
+    return;
+  }
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showCamError('此瀏覽器不支援相機 API。<br>iOS 請使用 Safari，Android 請使用 Chrome。');
+    return;
+  }
+
+  // Stop existing stream
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  idle.style.display = 'none';
+  errEl.style.display = 'none';
+
+  try {
+    const constraints = {
+      video: { facingMode: { ideal: facingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false
+    };
+    camStream = await navigator.mediaDevices.getUserMedia(constraints);
+    video.srcObject = camStream;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.muted = true;
+    await video.play();
+
+    video.style.display = 'block';
+    canvas.style.display = 'block';
+    camActive = true;
+    toggleBtn.textContent = '⏹ 關閉相機';
+    flipBtn.style.display = 'inline-block';
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+    if (fxAnimId) cancelAnimationFrame(fxAnimId);
+    drawFX();
+
+  } catch (err) {
+    let msg = '';
+    switch (err.name) {
+      case 'NotAllowedError':
+      case 'PermissionDeniedError':
+        msg = '📵 相機權限被拒絕<br><br>' +
+              '<b>iPhone Safari：</b><br>設定 → Safari → 相機 → 允許<br>' +
+              '或 設定 → 隱私 → 相機 → 開啟 Safari<br><br>' +
+              '<b>電腦 Chrome：</b><br>網址列左側鎖頭 → 相機 → 允許';
+        break;
+      case 'NotFoundError':
+      case 'DevicesNotFoundError':
+        msg = '📷 找不到相機裝置<br>請確認裝置有相機且未被遮蔽';
+        break;
+      case 'NotReadableError':
+      case 'TrackStartError':
+        msg = '🔒 相機被其他 App 佔用<br>請關閉視訊通話或相機 App 後重試';
+        break;
+      case 'OverconstrainedError':
+        msg = '⚙️ 相機設定不相容<br>嘗試切換鏡頭後重試';
+        break;
+      case 'SecurityError':
+        msg = '🔐 安全性限制<br>必須在 https:// 環境下使用';
+        break;
+      default:
+        msg = `❓ 錯誤：${err.name}<br><small>${err.message}</small>`;
+    }
+    showCamError(msg);
+  }
+}
+
+function showCamError(msg) {
+  document.getElementById('cam-idle').style.display = 'none';
+  const errEl = document.getElementById('cam-error');
+  document.getElementById('cam-error-msg').innerHTML = msg;
+  errEl.style.display = 'flex';
+}
+
+function stopCamera() {
+  const video = document.getElementById('cam-video');
+  const canvas = document.getElementById('fx-canvas');
+  const idle = document.getElementById('cam-idle');
+  const toggleBtn = document.getElementById('cam-toggle-btn');
+  const flipBtn = document.getElementById('flip-btn');
+
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null; }
+  if (fxAnimId) { cancelAnimationFrame(fxAnimId); fxAnimId = null; }
+  video.style.display = 'none';
+  canvas.style.display = 'none';
+  idle.style.display = 'flex';
+  camActive = false;
+  toggleBtn.textContent = '▶ 開啟相機';
+  flipBtn.style.display = 'none';
+  particles = [];
+}
+
+function toggleCamera() {
+  if (camActive) stopCamera(); else startCamera();
+}
+
+async function flipCamera() {
+  facingMode = facingMode === 'user' ? 'environment' : 'user';
+  const video = document.getElementById('cam-video');
+  // Mirror only front camera
+  video.style.transform = facingMode === 'user' ? 'scaleX(-1)' : 'scaleX(1)';
+  if (camActive) await startCamera();
+}
+
+function resizeCanvas() {
+  const video = document.getElementById('cam-video');
+  const canvas = document.getElementById('fx-canvas');
+  canvas.width = video.offsetWidth;
+  canvas.height = video.offsetHeight;
+}
+
+// ===== FX CANVAS DRAW LOOP =====
+function drawFX() {
+  const canvas = document.getElementById('fx-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const cfg = sceneConfigs[currentScene] || sceneConfigs.default;
+
+  // Scene colour overlay
+  if (cfg.overlay) {
+    ctx.fillStyle = cfg.overlay;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // Animated skeleton overlay (demo - simulated keypoints)
+  drawSkeleton(ctx, W, H);
+
+  // Scene particles
+  if (cfg.particles) {
+    spawnParticle(W, H, cfg.particles);
+    drawParticles(ctx);
+  }
+
+  fxAnimId = requestAnimationFrame(drawFX);
+}
+
+// Simulated skeleton (17 COCO keypoints mapped proportionally)
+const skelAnim = { t: 0 };
+function drawSkeleton(ctx, W, H) {
+  skelAnim.t += 0.025;
+  const t = skelAnim.t;
+  const sway = Math.sin(t) * 0.02;
+
+  // Proportional keypoints [x, y] relative to frame
+  const kp = [
+    [0.50, 0.14 + Math.sin(t)*0.005],  // 0 nose
+    [0.48, 0.12], [0.52, 0.12],          // 1 2 eyes
+    [0.46, 0.13], [0.54, 0.13],          // 3 4 ears
+    [0.43 + sway, 0.24], [0.57 - sway, 0.24], // 5 6 shoulders
+    [0.38 + Math.sin(t+1)*0.03, 0.34],  // 7 L elbow
+    [0.62 - Math.sin(t+1)*0.03, 0.34],  // 8 R elbow
+    [0.34 + Math.sin(t+0.5)*0.04, 0.44],// 9 L wrist
+    [0.66 - Math.sin(t+0.5)*0.04, 0.44],// 10 R wrist
+    [0.46, 0.42], [0.54, 0.42],          // 11 12 hips
+    [0.44, 0.58 + Math.sin(t*0.7)*0.01],// 13 L knee
+    [0.56, 0.58 + Math.sin(t*0.7+1)*0.01],// 14 R knee
+    [0.44, 0.74], [0.56, 0.74],          // 15 16 ankles
+  ];
+
+  const bones = [
+    [0,1],[0,2],[1,3],[2,4],        // head
+    [5,6],[5,7],[7,9],[6,8],[8,10], // arms
+    [5,11],[6,12],[11,12],          // torso
+    [11,13],[13,15],[12,14],[14,16] // legs
+  ];
+
+  // Draw bones
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = 'rgba(0,255,179,0.55)';
+  ctx.lineCap = 'round';
+  bones.forEach(([a,b]) => {
+    ctx.beginPath();
+    ctx.moveTo(kp[a][0]*W, kp[a][1]*H);
+    ctx.lineTo(kp[b][0]*W, kp[b][1]*H);
+    ctx.stroke();
+  });
+
+  // Draw keypoints
+  kp.forEach(([x,y], i) => {
+    const pulse = 1 + Math.sin(t * 2 + i) * 0.3;
+    ctx.beginPath();
+    ctx.arc(x*W, y*H, 4 * pulse, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0,255,179,0.9)';
+    ctx.fill();
+    // Glow
+    ctx.beginPath();
+    ctx.arc(x*W, y*H, 8 * pulse, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(0,255,179,0.15)';
+    ctx.fill();
+  });
+
+  // Accuracy bar (top right)
+  const acc = (currentDiff === 2) ? 0.72 : 0.85;
+  const barW = 90, barH = 10, bx = W - 110, by = 16;
+  ctx.fillStyle = 'rgba(0,0,0,0.4)';
+  roundRect(ctx, bx, by, barW, barH, 5);
+  ctx.fill();
+  ctx.fillStyle = acc > 0.7 ? '#00FFB3' : '#F5A68C';
+  roundRect(ctx, bx, by, barW * acc, barH, 5);
+  ctx.fill();
+  ctx.font = 'bold 10px Nunito, sans-serif';
+  ctx.fillStyle = 'white';
+  ctx.fillText(`準確率 ${Math.round(acc*100)}%`, bx, by - 4);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+
+// Particle system
+function spawnParticle(W, H, emoji) {
+  if (Math.random() > 0.92) {
+    particles.push({
+      x: Math.random() * W,
+      y: -20,
+      vy: 0.8 + Math.random() * 1.5,
+      vx: (Math.random() - 0.5) * 1.2,
+      size: 14 + Math.random() * 12,
+      rot: Math.random() * Math.PI * 2,
+      rotV: (Math.random() - 0.5) * 0.08,
+      emoji,
+      life: 1,
+    });
+  }
+  particles = particles.filter(p => p.life > 0);
+}
+
+function drawParticles(ctx) {
+  particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.rot += p.rotV;
+    p.life -= 0.004;
+    ctx.save();
+    ctx.globalAlpha = p.life;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.font = `${p.size}px serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(p.emoji, 0, 0);
+    ctx.restore();
+  });
+}
+
+// ===== SCENE =====
+function setScene(scene, el) {
+  document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active-scene'));
+  el.classList.add('active-scene');
+  currentScene = scene;
+  particles = []; // reset particles on scene change
+}
+
+function capturePhoto() {
+  const video = document.getElementById('cam-video');
+  const canvas = document.getElementById('fx-canvas');
+  if (!camActive) { alert('請先開啟相機！'); return; }
+  const tmp = document.createElement('canvas');
+  tmp.width = canvas.width; tmp.height = canvas.height;
+  const tc = tmp.getContext('2d');
+  // Draw mirrored video + fx overlay
+  if (facingMode === 'user') {
+    tc.translate(tmp.width, 0); tc.scale(-1, 1);
+  }
+  tc.drawImage(video, 0, 0, tmp.width, tmp.height);
+  if (facingMode === 'user') { tc.setTransform(1,0,0,1,0,0); }
+  tc.drawImage(canvas, 0, 0);
+  const link = document.createElement('a');
+  link.download = `tututalk_${Date.now()}.png`;
+  link.href = tmp.toDataURL('image/png');
+  link.click();
+}
+
+// ===== DASHBOARD =====
+const taskDescriptions = {
+  '打招呼': ['觀察爸媽打招呼','指著門說「開門」','模仿揮手動作','聽到鈴聲轉頭','試著發出「嗯」聲','跟布偶說嗨','跟鏡子揮手','說出「好」一個音','完整說「你好」','揮手說再見','主動和家人打招呼','進門說「我回來了」','向玩具示範打招呼','教玩偶說你好','完成「打招呼小達人」徽章'],
+  '認識家人': ['指認媽媽照片','指認爸爸照片','看圖說「寶寶」','模仿擁抱動作','指著照片微笑','說出「媽」或「爸」','翻相冊找家人','說出兩位家人','做擁抱再見動作','說出三位家人','向布偶介紹家人','玩家族圖卡配對','幫家人拍照','教玩偶認識家人','完成家庭樹拼貼'],
+  '顏色辨識': ['注視紅色物品','指著紅色東西','拿起紅色玩具','跟著說「紅」','指出藍色物品','分辨紅藍兩色','說出顏色名稱','指令取色完成','三色分類練習','說出四種顏色','在家找出三個紅色','按顏色整理玩具','顏色配對拼圖完成','教玩偶認識顏色','完成「彩虹挑戰」'],
+  '形狀探索': ['注視圓形物品','手摸圓形邊緣','說出「圓」一字','空中畫圓練習','認出正方形','摸摸方形角落','說出「方形」','圓形方形配對','三種形狀辨識','空中畫三角形','找出家中圓形物','用黏土壓形狀','形狀拼圖完成','教玩偶認識形狀','完成「形狀魔法師」'],
+  '認識五官': ['指自己的眼睛','指自己的鼻子','指自己的嘴巴','說出「眼睛」','指自己的耳朵','說出兩個五官名稱','指出他人的鼻子','說出三個五官','完成五官點指遊戲','說出完整句「這是鼻子」','唱頭兒肩膀','對鏡自我觀察','教玩偶認識五官','五官磁鐵臉譜完成','完成「五官達人」徽章'],
+  '認識身體': ['拍拍自己的手','跺跺腳','拍手跺腳交替','說出「手」','舉起雙手','說出「腳」','指出肩膀','完成拍手跺腳節拍','說出三個身體部位','完成機器人指令遊戲','身體地圖貼紙完成','教玩偶做動作','律動挑戰三連勝','帶著玩偶做運動','完成「身體達人」徽章'],
+  '自理能力(洗手)': ['觸摸水龍頭','看媽媽洗手','指著肥皂說「泡泡」','弄濕雙手','練習搓手','自己按壓肥皂','練習搓手心','練習搓手背','嘗試沖洗泡泡','練習關水龍頭','自己拿毛巾擦手','飯前主動說「洗手」','引導玩偶洗手','教家人洗手','完成洗手流程圖打卡'],
+  '生活用品': ['指認杯子','拿起杯子','說出「杯子」','指認湯匙','說出「湯匙」','展示杯子給鏡頭','說「喝水」完整詞','兩樣用品分類','完成餐具歸位','說出三樣用品名稱','小小搬運工遊戲','幫玩偶準備餐具','三樣用品命名','自己拿杯子喝水','完成「生活小達人」'],
+  '動物世界': ['聽到動物聲轉頭','指認貓咪圖片','模仿貓叫聲','模仿狗叫聲','指認狗狗圖片','模仿鳥飛動作','說出「貓」','說出「狗」','兩種動物辨識','模仿三種動物','聲音猜猜看遊戲','動物大遊行','三種動物命名','教玩偶認識動物','完成「動物博士」'],
+  '遊戲時光': ['跟著音樂擺動','模仿跳躍動作','說出「跳」','完成一次跳躍','跺腳三下','喊出「Jump」','跳躍加喊出','原地跑動作','障礙賽第一關','全力喊出英文','客廳障礙挑戰','障礙賽三連完成','帶玩偶做運動','教玩偶跳躍','完成「森林運動會」'],
+};
+
+const topicIcons = { '打招呼':'👋', '認識家人':'👨‍👩‍👧', '顏色辨識':'🎨', '形狀探索':'⭕', '認識五官':'👁️', '認識身體':'🤸', '自理能力(洗手)':'🧼', '生活用品':'🥄', '動物世界':'🐾', '遊戲時光':'🏃' };
+const unlocked = { '打招呼':5, '認識家人':3, '顏色辨識':8, '形狀探索':2, '認識五官':6, '認識身體':4, '自理能力(洗手)':9, '生活用品':3, '動物世界':7, '遊戲時光':1 };
+
+function initDashboard() {
+  // Chart bars
+  const chartEl = document.getElementById('chart-line');
+  const vals = [65,80,55,90,70,85,78];
+  const days = ['一','二','三','四','五','六','日'];
+  chartEl.innerHTML = vals.map((v,i) => `
+    <div class="bar-item">
+      <div class="bar-fill" style="height:${v}%;"></div>
+    </div>
+  `).join('');
+
+  // Growth map
+  const container = document.getElementById('growth-map-container');
+  const topicList = Object.keys(taskDescriptions);
+  container.innerHTML = topicList.map(topic => {
+    const tasks = taskDescriptions[topic];
+    const done = unlocked[topic] || 0;
+    return `
+      <div class="gmap-topic">
+        <div class="gmap-topic-header">
+          <span class="gmap-topic-icon">${topicIcons[topic]||'⭐'}</span>
+          <span class="gmap-topic-name">${topic}</span>
+          <span style="font-size:12px;color:var(--text-light);margin-left:8px">${done}/15 完成</span>
+        </div>
+        <div class="gmap-tasks">
+          ${tasks.map((t,i) => {
+            let cls = i < done ? 'task-done' : i === done ? 'task-active' : 'task-locked';
+            let icon = i < done ? '✓' : i === done ? '▶' : '🔒';
+            return `<div class="task-node ${cls}">
+              ${icon}
+              <div class="task-tooltip">L${i+1}: ${t}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ===== GLOBAL LESSON GENERATOR =====
+async function generateLesson() {
+  const topic = document.getElementById('topic-name').value.trim();
+  const vocab = document.getElementById('target-vocab').value.trim();
+  const pattern = document.getElementById('sentence-pattern').value.trim();
+
+  if (!topic || !vocab) { alert('請填寫主題名稱與目標單字！'); return; }
+
+  const btn = document.getElementById('gen-btn');
+  const dots = document.getElementById('loading-dots');
+  const output = document.getElementById('json-output');
+
+  btn.disabled = true;
+  dots.style.display = 'flex';
+  output.style.display = 'none';
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 1000,
+        messages: [{
+          role: "user",
+          content: `你是 TutuTalk AI 教案設計師。請根據以下資訊生成一份 JSON 教案，供全球幼兒雙語教師使用。
+主題名稱：${topic}
+目標單字：${vocab}
+句型對話：${pattern || '（自行設計）'}
+
+請嚴格只回傳 JSON，不要有任何前言或說明文字，格式如下：
+{
+  "lesson_id": "唯一識別碼",
+  "topic": "主題名稱",
+  "language_target": ["中文", "英文"],
+  "age_range": "2-3歲",
+  "duration_minutes": 15,
+  "vocabulary": ["詞彙1", "詞彙2"],
+  "sentence_patterns": ["句型1", "句型2"],
+  "tpr_actions": [{"action": "動作描述", "keyword": "對應詞彙"}],
+  "lesson_flow": [
+    {"step": 1, "phase": "引起動機", "activity": "活動描述", "duration": "2分鐘"},
+    {"step": 2, "phase": "AI互動", "activity": "活動描述", "duration": "8分鐘"},
+    {"step": 3, "phase": "綜合活動", "activity": "活動描述", "duration": "5分鐘"}
+  ],
+  "materials": ["教材1", "教材2"],
+  "parent_tips": "給家長的建議",
+  "ai_feedback_logic": "AI回饋邏輯說明",
+  "difficulty_settings": {"age_2": {"threshold": 0.6}, "age_3": {"threshold": 0.8}},
+  "sharable": true,
+  "created_by": "TutuTalk Global Community"
+}`
+        }]
+      })
+    });
+    const data = await response.json();
+    const raw = data.content.map(b => b.text || '').join('');
+    const clean = raw.replace(/```json\n?|```/g, '').trim();
+    const parsed = JSON.parse(clean);
+    document.getElementById('json-pre').textContent = JSON.stringify(parsed, null, 2);
+    output.style.display = 'block';
+  } catch (e) {
+    // Fallback demo JSON
+    const demo = {
+      lesson_id: `TT-${Date.now()}`,
+      topic: topic,
+      language_target: ["中文","英文"],
+      age_range: "2-3歲",
+      duration_minutes: 15,
+      vocabulary: vocab.split(/[，,、]+/).map(v => v.trim()),
+      sentence_patterns: pattern ? [pattern] : ["這是一隻___。/ This is a ___."],
+      tpr_actions: [{"action":"模仿動作","keyword":vocab.split(/[，,、]+/)[0]||topic}],
+      lesson_flow: [
+        {"step":1,"phase":"引起動機","activity":`播放${topic}相關音效，引起幼兒好奇心`,"duration":"2分鐘"},
+        {"step":2,"phase":"AI互動","activity":`骨架追蹤偵測幼兒模仿${topic}相關動作，給予即時回饋`,"duration":"8分鐘"},
+        {"step":3,"phase":"綜合活動","activity":"與家人一起複習今日學習的詞彙","duration":"5分鐘"}
+      ],
+      materials: [`${topic}圖卡`,`${topic}模型玩具`],
+      parent_tips: `在日常生活中多指認${topic}相關事物，自然強化詞彙記憶。`,
+      ai_feedback_logic: `動作準確率 ≥ 0.6（2歲）或 ≥ 0.8（3歲）時觸發正向回饋動畫`,
+      difficulty_settings: {"age_2":{"threshold":0.6},"age_3":{"threshold":0.8}},
+      sharable: true,
+      created_by: "TutuTalk Global Community"
+    };
+    document.getElementById('json-pre').textContent = JSON.stringify(demo, null, 2);
+    output.style.display = 'block';
+  }
+
+  btn.disabled = false;
+  dots.style.display = 'none';
+}
+
+function copyJSON() {
+  const text = document.getElementById('json-pre').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = '✅ 已複製！';
+    setTimeout(() => btn.textContent = '複製 Copy', 2000);
+  });
+}
+
+// ===== INIT =====
+initLearning();
+// Run diagnostics immediately so user sees environment status
+setTimeout(runDiagnostics, 100);
+</script>
+</body>
+</html>
